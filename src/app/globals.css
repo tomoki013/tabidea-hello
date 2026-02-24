@@ -1,26 +1,173 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --travel-sand: #fff4e8;
+  --travel-cream: #ffe8c8;
+  --travel-cream-soft: #ffe9d3;
+  --travel-coral: #ff9f6a;
+  --travel-coral-deep: #dd6a37;
+  --travel-sunset: #ffb782;
+  --travel-teal: #2f8f83;
+  --travel-teal-soft: #c9efea;
+  --travel-night: #213149;
+  --travel-ink: #334155;
+  --travel-ink-soft: #5f6d82;
+  --travel-line: #f2d4bd;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  color: var(--travel-ink);
+  background:
+    radial-gradient(40rem 30rem at 8% -8%, rgb(255 159 106 / 35%), transparent 70%),
+    radial-gradient(34rem 24rem at 96% 2%, rgb(47 143 131 / 25%), transparent 68%),
+    linear-gradient(180deg, #fff7ef 0%, var(--travel-sand) 52%, #fff 100%);
+}
+
+.travel-page {
+  position: relative;
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 2.5rem 1rem 2rem;
+}
+
+.travel-blob {
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  border-radius: 9999px;
+  filter: blur(1px);
+}
+
+.travel-blob-one {
+  width: 18rem;
+  height: 18rem;
+  top: -4rem;
+  right: -3rem;
+  background: radial-gradient(circle at 30% 20%, rgb(255 183 130 / 95%), rgb(255 183 130 / 0%));
+}
+
+.travel-blob-two {
+  width: 16rem;
+  height: 16rem;
+  bottom: 18%;
+  left: -2rem;
+  background: radial-gradient(circle at 30% 20%, rgb(47 143 131 / 55%), rgb(47 143 131 / 0%));
+}
+
+.travel-card {
+  border: 1px solid var(--travel-line);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 78%);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 14px 34px rgb(48 47 70 / 9%);
+}
+
+.travel-card-accent {
+  background:
+    linear-gradient(145deg, rgb(255 183 130 / 45%), rgb(255 255 255 / 82%)),
+    linear-gradient(35deg, rgb(255 159 106 / 18%), rgb(47 143 131 / 18%));
+}
+
+.travel-card-soft {
+  background:
+    linear-gradient(160deg, rgb(201 239 234 / 60%), rgb(255 255 255 / 90%)),
+    linear-gradient(28deg, rgb(255 159 106 / 18%), rgb(255 183 130 / 16%));
+}
+
+.travel-card-night {
+  border-color: rgb(51 83 111 / 40%);
+  background:
+    linear-gradient(165deg, #1c2f4a, #273f65 40%, #1f3e5c 100%);
+  box-shadow: 0 16px 36px rgb(26 49 80 / 30%);
+}
+
+.travel-card-final {
+  border-color: rgb(255 197 151 / 55%);
+  background:
+    radial-gradient(circle at 12% -30%, rgb(255 170 112 / 40%), transparent 58%),
+    linear-gradient(145deg, #e17042, #bf5f38 40%, #355a87 100%);
+  box-shadow: 0 18px 42px rgb(157 91 59 / 35%);
+}
+
+.travel-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--travel-coral-deep);
+  font-weight: 700;
+}
+
+.travel-btn-primary,
+.travel-btn-secondary {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.875rem 1.4rem;
+  font-weight: 600;
+  transition: all 180ms ease;
+}
+
+.travel-btn-primary {
+  color: #fff8f1;
+  background: linear-gradient(125deg, #e67749, #d45f3a);
+  box-shadow: 0 10px 18px rgb(219 106 62 / 36%);
+}
+
+.travel-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 22px rgb(219 106 62 / 44%);
+}
+
+.travel-btn-secondary {
+  color: var(--travel-night);
+  border: 1px solid rgb(47 143 131 / 35%);
+  background: linear-gradient(140deg, rgb(255 255 255 / 96%), rgb(201 239 234 / 55%));
+}
+
+.travel-btn-secondary:hover {
+  border-color: rgb(47 143 131 / 52%);
+  background: linear-gradient(140deg, rgb(255 255 255 / 96%), rgb(201 239 234 / 74%));
+}
+
+.city-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+.city-dot-visited {
+  background: var(--travel-teal);
+  box-shadow: 0 0 0 4px rgb(47 143 131 / 16%);
+}
+
+.city-dot-next {
+  background: var(--travel-coral);
+  box-shadow: 0 0 0 4px rgb(255 159 106 / 18%);
+}
+
+@media (min-width: 640px) {
+  .travel-page {
+    padding: 3.2rem 1.5rem 5.5rem;
+  }
+
+  .travel-btn-primary,
+  .travel-btn-secondary {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .travel-page {
+    padding: 4rem 2.2rem 6rem;
+  }
 }
